@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>まるごと A1 リスニングテスト（第1章～第4章）- 20 Questions</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 720px;
+    margin: 20px auto;
+    padding: 0 15px;
+    background: #fafafa;
+    color: #333;
+  }
+  h1, h2 {
+    text-align: center;
+  }
+  .question {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 12px #ccc;
+  }
+  audio {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+  label {
+    display: block;
+    margin: 6px 0 12px 20px;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .feedback {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+  .correct {
+    background-color: #d4edda;
+    border: 1px solid #28a745;
+    color: #155724;
+  }
+  .incorrect {
+    background-color: #f8d7da;
+    border: 1px solid #dc3545;
+    color: #721c24;
+  }
+  .translation {
+    font-style: italic;
+    margin-top: 6px;
+    color: #555;
+  }
+  button {
+    display: block;
+    background: #0078d7;
+    border: none;
+    color: white;
+    padding: 14px 25px;
+    font-size: 1.1em;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 20px auto 50px auto;
+    width: 60%;
+  }
+  button:hover {
+    background: #005ea1;
+  }
+</style>
+</head>
+<body>
+
+<h1>まるごと A1 入門 リスニングテスト<br><small>第1章～第4章 - 20 Questions</small></h1>
+<p>
+  音声をよく聞いてください。答えを選んだら、<strong>Check Answer</strong>ボタンを押して、説明と英訳を見ましょう。
+</p>
+
+<form id="testForm">
+
+  <!-- QUESTIONS 1 TO 20 -->
+  <!-- Replace "YOUR_AUDIO_URL_HERE" with your actual audio file URLs -->
+
+  <script>
+  const questions = [
+    {
+      id: 1,
+      questionText: '時間は何時ですか？',
+      audio: 'YOUR_AUDIO_URL_HERE_1.mp3',
+      choices: [
+        {value:'a', text:'おはようございます (Good morning)'},
+        {value:'b', text:'こんにちは (Good afternoon)'},
+        {value:'c', text:'こんばんは (Good evening)'}
+      ],
+      correct: 'b',
+      explanation: '「こんにちは」は昼に使います。',
+      translation: 'Good afternoon.'
+    },
+    {
+      id: 2,
+      questionText: '話している人は何と言っていますか？',
+      audio: 'YOUR_AUDIO_URL_HERE_2.mp3',
+      choices: [
+        {value:'a', text:'彼女はマリアで、はじめましてと言っています。 (She is Maria and says nice to meet you.)'},
+        {value:'b', text:'彼女はおなかがすいています。 (She is hungry.)'},
+        {value:'c', text:'彼女はさようならと言っています。 (She says goodbye.)'}
+      ],
+      correct: 'a',
+      explanation: '自己紹介をしています。',
+      translation: '"I am Maria. Nice to meet you."'
+    },
+    {
+      id: 3,
+      questionText: 'おとうさんとおかあさんの仕事は何ですか？',
+      audio: 'YOUR_AUDIO_URL_HERE_3.mp3',
+      choices: [
+        {value:'a', text:'おとうさんはエンジニア、おかあさんはせんせいです。 (Father is an engineer; mother is a teacher.)'},
+        {value:'b', text:'おとうさんはいしゃ、おかあさんはがくせいです。 (Father is a doctor; mother is a student.)'},
+        {value:'c', text:'おとうさんはせんせい、おかあさんはかんごふです。 (Father is a teacher; mother is a nurse.)'}
+      ],
+      correct: 'a',
+      explanation: '父はエンジニア、母は先生です。',
+      translation: 'Father is an engineer; mother is a teacher.'
+    },
+    {
+      id: 4,
+      questionText: '家族は何人いますか？',
+      audio: 'YOUR_AUDIO_URL_HERE_4.mp3',
+      choices: [
+        {value:'a', text:'3人 (Three people)'},
+        {value:'b', text:'4人 (Four people)'},
+        {value:'c', text:'5人 (Five people)'}
+      ],
+      correct: 'b',
+      explanation: '家族は4人です。',
+      translation: 'There are four people in the family.'
+    },
+    {
+      id: 5,
+      questionText: '何について話していますか？',
+      audio: 'YOUR_AUDIO_URL_HERE_5.mp3',
+      choices: [
+        {value:'a', text:'おねえさんは学生で、弟は子どもです。 (Older sister is a student, younger brother is a child.)'},
+        {value:'b', text:'家族には姉が二人います。 (The family has two older sisters.)'},
+        {value:'c', text:'話している人は長男です。 (The speaker is the oldest son.)'}
+      ],
+      correct: 'a',
+      explanation: 'お姉さんは学生で弟は子どもです。',
+      translation: 'Older sister is a student, younger brother is a child.'
+    },
+    {
+      id: 6,
+      questionText: '何時に起きますか？',
+      audio: 'YOUR_AUDIO_URL_HERE_6.mp3',
+      choices: [
+        {value:'a', text:'午前7時 (7 a.m.)'},
+        {value:'b', text:'午前8時 (8 a.m.)'},
+        {value:'c', text:'午前9時 (9 a.m.)'}
+      ],
+      correct: 'a',
+      explanation: '7時に起きます。',
+      translation: 'I get up at 7 a.m.'
+    },
+    {
+      id: 7,
+      questionText: '何時に晩ごはんを食べますか？',
+      audio: 'YOUR_AUDIO_URL_HERE_7.mp3',
+      choices: [
+        {value:'a', text:'午後7時 (7 p.m.)'},
+        {value:'b', text:'午後8時 (8 p.m.)'},
+        {value:'c', text:'午後9時 (9 p.m.)'}
+      ],
+      correct: 'b',
+      explanation: '8時に晩ごはんを食べます。',
+      translation: 'I eat dinner at 8 p.m.'
+    },
+    {
+      id: 8,
+      questionText: '何を飲むのが好きですか？',
+      audio: 'YOUR_AUDIO_URL_HERE_8.mp3',
+      choices: [
+        {value:'a', text:'お茶 (Tea)'},
+        {value:'b', text:'ジュース (Juice)'},
+        {value:'c', text:'コーヒー (Coffee)'}
+      ],
+      correct: 'c',
+      explanation: 'コーヒーが好きです。',
+      translation: 'I like coffee.'
+    },
+    {
+      id: 9,
+      questionText: 'ここで何が起こっていますか？',
+      audio: 'YOUR_AUDIO_URL_HERE_9.mp3',
+      choices: [
+        {value:'a', text:'お客さんが店で注文しています。 (The customer is ordering at the store.)'},
+        {value:'b', text:'お客さんがさようならを言っています。 (The customer is saying goodbye.)'},
+        {value:'c', text:'お金の話をしています。 (They are talking about money.)'}
+      ],
+      correct: 'a',
+      explanation: 'お客さんが注文しています。',
+      translation: 'The customer is ordering.'
+    },
+    {
+      id: 10,
+      questionText: '何を聞いていますか？',
+      audio: 'YOUR_AUDIO_URL_HERE_10.mp3',
+      choices: [
+        {value:'a', text:'すしが好きですか？ (Do you like sushi?)'},
+        {value:'b', text:'すしって何ですか？ (What is sushi?)'},
+        {value:'c', text:'寿司屋はどこですか？ (Where is the sushi restaurant?)'}
+      ],
+      correct: 'a',
+      explanation: 'すしが好きかどうか聞いています。',
+      translation: 'Asking if you like sushi.'
+    },
+    // Questions 11 to 20 (similar structure, you can replace texts/audio as needed)
+
+    {
+      id: 11,
+      questionText: 'これは何ですか？',
+      audio: 'YOUR_AUDIO_URL_HERE_11.mp3',
+      choices: [
+        {value:'a', text:'ペン (Pen)'},
+        {value:'b', text:'ノート (Notebook)'},
+        {value:'c', text:'机 (Desk)'}
+      ],
+      correct: 'a',
+      explanation: 'これはペンです。',
+      translation: 'This is a pen.'
+    },
+    {
+      id: 12,
+      questionText: '天気はどうですか？',
+      audio: 'YOUR_AUDIO_URL_HERE_12.mp3',
+      choices: [
+        {value:'a', text:'晴れ (Sunny)'},
+        {value:'b', text:'雨 (Rainy)'},
+        {value:'c', text:'雪 (Snowy)'}
+      ],
+      correct: 'a',
+      explanation: '今日は晴れです。',
+      translation: 'The weather is sunny today.'
+    },
+    {
+      id: 13,
+      questionText: 'どこに行きますか？',
+      audio: 'YOUR_AUDIO_URL_HERE_13.mp3',
+      choices: [
+        {value:'a', text:'図書館 (Library)'},
+        {value:'b', text:'駅 (Station)'},
+        {value:'c', text:'学校 (School)'}
+      ],
+      correct: 'c',
+      explanation: '学校に行きます。',
+      translation: 'Going to school.'
+    },
+    {
+      id: 14,
+      questionText: '何時に寝ますか？',
+      audio: 'YOUR_AUDIO_URL_HERE_14.mp3',
+      choices: [
+        {value:'a', text:'午後9時 (9 p.m.)'},
+        {value:'b', text:'午後10時 (10 p.m.)'},
+        {value:'c', text:'午後11時 (11 p.m.)'}
+      ],
+      correct: 'b',
+      explanation: '10時に寝ます。',
+      translation: 'I go to bed at 10 p.m.'
+    },
+    {
+      id: 15,
+      questionText: '好きな色は何ですか？',
+      audio: 'YOUR_AUDIO_URL_HERE_15.mp3',
+      choices: [
+        {value:'a', text:'赤 (Red)'},
+        {value:'b', text:'青 (Blue)'},
+        {value:'c', text:'緑 (Green)'}
+      ],
+      correct: 'b',
+      explanation: '青が好きです。',
+      translation: 'I like blue.'
+    },
+    {
+      id: 16,
+      questionText: '週末に何をしますか？',
+      audio: 'YOUR_AUDIO_URL_HERE_16.mp3',
+      choices: [
+        {value:'a', text:'映画を見る (Watch movies)'},
+        {value:'b', text:'買い物をする (Go shopping)'},
+        {value:'c', text:'家で休む (Rest at home)'}
+      ],
+      correct: 'c',
+      explanation: '家で休みます。',
+      translation: 'Rest at home.'
+    },
+    {
+      id: 17,
+      questionText: '好きな食べ物は何ですか？',
+      audio: 'YOUR_AUDIO_URL_HERE_17.mp3',
+      choices: [
+        {value:'a', text:'ラーメン (Ramen)'},
+        {value:'b', text:'寿司 (Sushi)'},
+        {value:'c', text:'カレーライス (Curry rice)'}
+      ],
+      correct: 'b',
+      explanation: '寿司が好きです。',
+      translation: 'I like sushi.'
+    },
+    {
+      id: 18,
+      questionText: 'どんなスポーツが好きですか？',
+      audio: 'YOUR_AUDIO_URL_HERE_18.mp3',
+      choices: [
+        {value:'a', text:'サッカー (Soccer)'},
+        {value:'b', text:'テニス (Tennis)'},
+        {value:'c', text:'野球 (Baseball)'}
+      ],
+      correct: 'a',
+      explanation: 'サッカーが好きです。',
+      translation: 'I like soccer.'
+    },
+    {
+      id: 19,
+      questionText: '毎日何時に学校へ行きますか？',
+      audio: 'YOUR_AUDIO_URL_HERE_19.mp3',
+      choices: [
+        {value:'a', text:'午前7時 (7 a.m.)'},
+        {value:'b', text:'午前8時 (8 a.m.)'},
+        {value:'c', text:'午前9時 (9 a.m.)'}
+      ],
+      correct: 'b',
+      explanation: '8時に学校へ行きます。',
+      translation: 'I go to school at 8 a.m.'
+    },
+    {
+      id: 20,
+      questionText: '週末に何をしますか？',
+      audio: 'YOUR_AUDIO_URL_HERE_20.mp3',
+      choices: [
+        {value:'a', text:'友達と遊ぶ (Hang out with friends)'},
+        {value:'b', text:'勉強する (Study)'},
+        {value:'c', text:'旅行に行く (Go traveling)'}
+      ],
+      correct: 'a',
+      explanation: '友達と遊びます。',
+      translation: 'I hang out with friends.'
+    }
+  ];
+  </script>
+
+  <div id="questions-container"></div>
+</form>
+
+<button onclick="submitAll()" style="display:block; margin: 20px auto; padding:12px 30px; font-size:1.2em; border:none; background:#0078d7; color:white; border-radius:8px; cursor:pointer;">Submit All Answers</button>
+
+<div id="final-result" style="max-width:700px; margin: 0 auto; font-size:1.1em;"></div>
+
+<script>
+  const container = document.getElementById('questions-container');
+
+  // Build each question dynamically
+  questions.forEach(q => {
+    const qDiv = document.createElement('div');
+    qDiv.className = 'question';
+    qDiv.id = 'q' + q.id;
+
+    qDiv.innerHTML = `
+      <h2>Question ${q.id} / 質問${q.id}</h2>
+      <audio controls>
+        <source src="${q.audio}" type="audio/mpeg" />
+        お使いのブラウザはオーディオ再生をサポートしていません。
+      </audio>
+      <p><strong>${q.questionText}</strong></p>
+      ${q.choices.map(c =>
+        `<label><input type="radio" name="q${q.id}" value="${c.value}" /> ${c.value}) ${c.text}</label>`
+      ).join('')}
+      <button type="button" onclick="checkQuestion('q${q.id}')">Check Answer</button>
+      <div class="feedback" id="feedback-q${q.id}" style="display:none;"></div>
+    `;
+    container.appendChild(qDiv);
+  });
+
+  // Check single question
+  function checkQuestion(qId) {
+    const questionDiv = document.getElementById(qId);
+    const feedbackDiv = document.getElementById('feedback-' + qId);
+    const selected = questionDiv.querySelector(`input[name="${qId}"]:checked`);
+
+    const qNum = qId.replace('q', '');
+    const qData = questions.find(x => x.id == qNum);
+
+    if (!selected) {
+      feedbackDiv.style.display = 'block';
+      feedbackDiv.className = 'feedback incorrect';
+      feedbackDiv.innerHTML = '答えを選んでください。';
+      return;
+    }
+
+    if (selected.value === qData.correct) {
+      feedbackDiv.className = 'feedback correct';
+      feedbackDiv.innerHTML = `<strong>正解です！</strong> ${qData.explanation}<br><span class="translation">Translation: ${qData.translation}</span>`;
+    } else {
+      const correctOption = qData.choices.find(c => c.value === qData.correct).text;
+      feedbackDiv.className = 'feedback incorrect';
+      feedbackDiv.innerHTML = `<strong>不正解です。</strong> 正しい答えは: <em>${correctOption}</em>です。<br>${qData.explanation}<br><span class="translation">Translation: ${qData.translation}</span>`;
+    }
+
+    feedbackDiv.style.display = 'block';
+    feedbackDiv.scrollIntoView({behavior: 'smooth', block: 'center'});
+  }
+
+  // Submit all answers and show summary
+  function submitAll() {
+    let correctCount = 0;
+    let unanswered = 0;
+    let resultsHTML = '<h2>Test Results</h2><ol>';
+
+    for(let i=1; i<=questions.length; i++) {
+      const qId = 'q'+i;
+      const questionDiv = document.getElementById(qId);
+      const selected = questionDiv.querySelector(`input[name="${qId}"]:checked`);
+      const qData = questions.find(x => x.id == i);
+
+      if (!selected) {
+        unanswered++;
+        resultsHTML += `<li>Question ${i}: No answer selected. Correct: <strong>${qData.correct}) ${qData.choices.find(c => c.value === qData.correct).text}</strong></li>`;
+        continue;
+      }
+      if (selected.value === qData.correct) {
+        correctCount++;
+        resultsHTML += `<li>Question ${i}: Correct</li>`;
+      } else {
+        const correctOption = qData.choices.find(c => c.value === qData.correct).text;
+        resultsHTML += `<li>Question ${i}: Incorrect. Your answer: ${selected.value}) ${selected.parentElement.textContent.trim()}. Correct: ${qData.correct}) ${correctOption}</li>`;
+      }
+    }
+
+    resultsHTML += '</ol>';
+    resultsHTML += `<p><strong>Score: ${correctCount} out of ${questions.length}</strong></p>`;
+    if(unanswered > 0) {
+      resultsHTML += `<p>You did not answer ${unanswered} question(s).</p>`;
+    }
+
+    document.getElementById('final-result').innerHTML = resultsHTML;
+    document.getElementById('final-result').scrollIntoView({behavior: 'smooth'});
+  }
+</script>
+
+</body>
+</html>
